@@ -66,7 +66,20 @@ This is a beautiful girl and she is learning the *Markdown*.May be she will know
 
 格式：[link](地址)，例如：This is a [行内链接](https://www.cnblogs.com/xingzc/p/6390035.html)。
 
+7.分隔线
 
+利用三个以上的*，-，_(星号，减号，底线)建立分隔线。例如：
+******
+
+这是一条分隔线
+____
+这也是一条分隔线
+
+8.反斜杠：markdown 中可以利用反斜杠来插入一些具有其他意义的符号，例如:具有强调的星号。
+                  
+\*无强调\*
+            
+*有强调*
 
 
 
