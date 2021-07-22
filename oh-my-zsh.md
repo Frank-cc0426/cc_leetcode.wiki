@@ -42,7 +42,7 @@ oh-my-zsh 的自带插件都储存在 "~/.oh-my-zsh/plugins" 目录中，如果�
 比如你希望添加一个 zsh-syntax-highlighting 插件
 
 source ~/.zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-# 这里要根据你自己的输入目录，而不是抄我的，否则不成功
+#这里要根据你自己的输入目录，而不是抄我的，否则不成功
 
 
 
