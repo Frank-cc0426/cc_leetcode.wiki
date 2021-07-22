@@ -33,9 +33,16 @@ chsh -s /bin/zsh
 
 针对zsh主题，在[oh my zsh主题](https://github.com/ohmyzsh/ohmyzsh/wiki/Themes)中有各个主题介绍。
 
+## 插件
 
+oh-my-zsh 的自带插件都储存在 "~/.oh-my-zsh/plugins" 目录中，如果你希望安装一个插件，可以在 "~/.zshrc" 的 plugins=(xxx, xxx, ...) 这一行里加入插件名称。
 
+如果你需要安装第三方插件和主题，你可以在 "~/.zshrc" 的某一行（比如末尾）加入 source /path/to/plugin
 
+比如你希望添加一个 zsh-syntax-highlighting 插件
+
+source ~/.zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# 这里要根据你自己的输入目录，而不是抄我的，否则不成功
 
 
 
