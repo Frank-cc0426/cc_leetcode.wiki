@@ -42,10 +42,36 @@ oh-my-zsh 的自带插件都储存在 "~/.oh-my-zsh/plugins" 目录中，如果�
 比如你希望添加一个 zsh-syntax-highlighting 插件
 
 source ~/.zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
 #这里要根据你自己的输入目录，而不是抄我的，否则不成功
 
 
+# 自动补全插件
 
+## zsh-autosuggestions自动补全插件
+
+   1. 下载该插件： git clone git://github.com/zsh-users/zsh-autosuggestions
+ 
+   2. 编辑.zshrc文件
+
+      找到plugins=(git)这一行，如果没有添加。更改为如下： plugins=(git zsh-autosuggestions)
+
+    3. 重启命令
+
+## incr自动补全插件
+
+1. 下载自动补全插件http://mimosa-pudica.net/src/incr-0.2.zsh
+
+2. 放到oh-my-zsh的插件库中
+  .oh-my-zsh/plugins/创建incr文件夹放到该文件夹中
+
+3. 在.zshrc中添加
+
+   在.zshrc文件末尾添加下面这行
+
+   source ~/.oh-my-zsh/plugins/incr/incr*.zsh
+
+4. 重启命令行
 
 
 
