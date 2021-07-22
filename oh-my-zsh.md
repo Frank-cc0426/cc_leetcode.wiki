@@ -11,3 +11,39 @@
 默认的zsh配置有点麻烦，因此一个叫 robbyrussel 的用户在 GitHub 上制作了一个配置文件 oh-my-zsh，这是目前为止最流行的 Zsh 配置：
 
 [oh-my-zsh地址](https://github.com/ohmyzsh/ohmyzsh)
+
+第一步： 把 oh-my-zsh 项目 Clone 下来：
+
+git clone https://github.com/robbyrussell/oh-my-zsh.git ~/.oh-my-zsh
+
+第二步： 复制 .zshrc
+
+cp ~/.oh-my-zsh/templates/zshrc.zsh-template ~/.zshrc
+
+第三步： 更改你的默认 Shell
+
+chsh -s /bin/zsh
+
+
+## 主题配置
+
+你可能会觉得现在的主题已经超棒了，但是记得吗，我说过Zsh支持很多个性化配置和插件。现在，编辑 ~/.zshrc 文件（比如用 Vim 或者 VSCode），
+
+你会看到有一行教ZSH_THEME="robbyrussell"的脚本，把它替换成ZSH_THEME="agnoster"。然后回到终端，输入 source ~/.zshrc，你会发现你的Zsh主题变了。
+
+针对zsh主题，在[oh my zsh主题](https://github.com/ohmyzsh/ohmyzsh/wiki/Themes)中有各个主题介绍。
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
