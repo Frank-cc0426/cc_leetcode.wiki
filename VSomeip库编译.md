@@ -2,7 +2,7 @@
 
 vsomeip是GENIVI的SOME/IP开源实现。
 
-Step1：安装boost库（推荐1.55.0版本）
+Step1：安装boost库（推荐1.55.0版本）；安装所需要的其他库，sudo apt-get install asciidoc source-highlight doxygen graphviz。
 
 Step2：编译：mkdir build -> cd build -> cmake .. -> make；（注：为了指定安装地址，采用 cmake -DCMAKE_INSTALL_PREFIX:PATH=$YOUR_PATH ..
        
