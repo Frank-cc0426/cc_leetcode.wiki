@@ -54,9 +54,10 @@ source ~/.zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
  
    2. 编辑.zshrc文件
 
-      找到plugins=(git)这一行，如果没有添加。更改为如下： plugins=(git zsh-autosuggestions)
+      找到plugins=(git)这一行，如果没有添加。更改为如下： //plugins=(git zsh-autosuggestions)
+      添加 source /home/frank/software/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-    3. 重启命令，source zsh-autosuggestions.zsh
+    3. 重启命令
 
 ## incr自动补全插件
 
