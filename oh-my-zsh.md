@@ -14,7 +14,7 @@
 
 第一步： 把 oh-my-zsh 项目 Clone 下来：
 
-git clone https://github.com/robbyrussell/oh-my-zsh.git ~/.oh-my-zsh
+git clone https://github.com/robbyrussell/oh-my-zsh.git
 
 第二步： 复制 .zshrc
 
