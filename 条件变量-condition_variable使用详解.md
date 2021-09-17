@@ -46,5 +46,16 @@ wait/wait_for说明
 
     void wait( std::unique_lock<std::mutex>& lock, Predicate pred );
 
+    wait 导致当前线程阻塞直至条件变量被通知，或虚假唤醒发生，可选地循环直至满足某谓词。
+
+    2. wait_for()成员函数
+
+    template< class Rep, class Period >
+
+    std::cv_status wait_for( std::unique_lock<std::mutex>& lock, const std::chrono::duration<Rep, Period>& rel_time);
+
+
+
+
 
 
