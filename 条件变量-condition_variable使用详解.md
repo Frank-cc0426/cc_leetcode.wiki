@@ -29,8 +29,22 @@
 
 在条件变量中只能使用std::unique_lock<std::mutex>说明：
 
-    unique_lock和lock_guard都是管理锁的辅助类工具，都是RAII风格；它们是在定义时获得锁，在析构时释放锁。它们的主要区别在于unique_lock锁机制更加灵活，可以再需要的时候
-进行lock或者unlock调用，不非得是析构或者构造时。它们的区别可以通过成员函数就可以一目了然。
+    unique_lock和lock_guard都是管理锁的辅助类工具，都是RAII风格；它们是在定义时获得锁，在析构时释放锁。它们的主要区别在于unique_lock锁机制更加灵活，可以再需要的时候进行lock或者unlock调用，不非得是析构或者构造时。它们的区别可以通过成员函数就可以一目了然。
+
+
+wait/wait_for说明
+
+    线程的阻塞是通过成员函数wait()/wait_for()/wait_until()函数实现的。这里主要说明前面两个函数：
+    
+    1. wait()成员函数
+  
+    void wait( std::unique_lock<std::mutex>& lock );
+
+    //Predicate 谓词函数，可以普通函数或者lambda表达式
+
+    template< class Predicate >
+
+    void wait( std::unique_lock<std::mutex>& lock, Predicate pred );
 
 
 
