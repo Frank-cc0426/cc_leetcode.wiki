@@ -54,6 +54,64 @@ wait/wait_for说明
 
     std::cv_status wait_for( std::unique_lock<std::mutex>& lock, const std::chrono::duration<Rep, Period>& rel_time);
 
+    wait_for 导致当前线程阻塞直至条件变量被通知，或虚假唤醒发生，或者超时返回。
+
+以上两个类型的wait函数都在会阻塞时，自动释放锁权限，即调用unique_lock的成员函数unlock（），以便其他线程能有机会获得锁。这就是条件变量只能和unique_lock一起使用的原因，否则当前线程一直占有锁，线程被阻塞。
+
+notify_all/notify_one:
+
+    void notify_one() noexcept;
+  
+    void notify_all() noexcept;
+
+注：虚假唤醒
+
+在正常情况下，wait类型函数返回时要不是因为被唤醒，要不是因为超时才返回，但是在实际中发现，因此操作系统的原因，wait类型在不满足条件时，它也会返回，这就导致了虚假唤醒。
+
+因此，我们一般都是使用带有谓词参数的wait函数，因为这种(xxx, Predicate pred )类型的函数等价于：
+
+    while (!pred()) //while循环，解决了虚假唤醒的问题
+    {
+        wait(lock);
+    }
+
+原因说明如下：
+
+    假设系统不存在虚假唤醒的时，代码形式如下：
+
+    if (不满足xxx条件)
+    {
+        //没有虚假唤醒，wait函数可以一直等待，直到被唤醒或者超时，没有问题。
+        //但实际中却存在虚假唤醒，导致假设不成立，wait不会继续等待，跳出if语句，
+        //提前执行其他代码，流程异常
+        wait();  
+    }
+
+    //其他代码
+    ...
+
+正确的使用方式，使用while语句解决：
+
+    while (!(xxx条件) )
+    {
+        //虚假唤醒发生，由于while循环，再次检查条件是否满足，
+        //否则继续等待，解决虚假唤醒
+        wait();  
+    }
+    //其他代码
+    ....
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
