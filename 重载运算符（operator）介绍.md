@@ -44,6 +44,18 @@ C++ 提供的运算符，通常只支持对于基本数据类型和标准库中�
 #### 1.3.2 运算符重载实现为非类的成员函数（即全局函数）
 对于全局重载运算符，代表左操作数的参数必须被显式指定。
 
+示例代码：
+
+    #include <iostream>
+ 
+    using namespace std;
+ 
+    class person
+    {
+    public:
+        int age;
+    };
+ 
     // 左操作数的类型必须被显式指定
     // 此处指定的类型为person类
     bool operator==(person const& p1 ,person const& p2)
@@ -57,6 +69,25 @@ C++ 提供的运算符，通常只支持对于基本数据类型和标准库中�
             return false;
         }
     }
+ 
+    int main()
+    {
+        person p1;
+        person p2;
+        p1.age = 18;
+        p2.age = 18;
+ 
+        if (p1 == p2)
+        {
+            cout << "p1 is equal with p2." << endl;
+        }
+        else
+        {
+            cout << "p1 is NOT equal with p2." << endl;
+        }
+ 
+        return 0;
+
 
 
 
