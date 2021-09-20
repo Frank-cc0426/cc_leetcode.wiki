@@ -103,10 +103,70 @@ C++ 要求'='、'[]'、'()'、'->'运算符必须被定义为类的成员函数�
 有一些运算符是不能重载的，如“sizeof”；
 =、()、[]、-> 操作符只能被类的成员函数重载。
 
+#### 1.3.4 运算符重载的示例
+
+当类中成员变量包含有指针时，需要对“=”进行操作符重载；
+
+例：
+
+    #include <iostream>
+    #include <string.h>
+ 
+    using namespace std;
+ 
+    class ClassA
+    {
+    public:
+        ClassA()
+        {
+    
+        }
+        ClassA(const char* pszInputStr)
+        {
+            pszTestStr = new char[strlen(pszInputStr) + 1];
+            strncpy(pszTestStr, pszInputStr, strlen(pszInputStr) + 1);
+        }
+        virtual ~ClassA()
+        {
+            delete pszTestStr;
+        }
+        // 赋值运算符重载函数
+        ClassA& operator=(const ClassA& cls)
+        {
+            // 避免自赋值
+            if (this != &cls)
+            {
+                // 避免内存泄露
+                if (pszTestStr != NULL)
+                {
+                    delete pszTestStr;
+                    pszTestStr = NULL;
+                }
+ 
+                pszTestStr = new char[strlen(cls.pszTestStr) + 1];
+                strncpy(pszTestStr, cls.pszTestStr, strlen(cls.pszTestStr) + 1);
+            }
+        
+            return *this;
+        }
+    
+    public:
+        char* pszTestStr;
+    };
 
 
+    int main()
+    {
+        ClassA obj1("liitdar");
+ 
+        ClassA obj2;
+        obj2 = obj1;
+ 
+        cout << "obj2.pszTestStr is: " << obj2.pszTestStr << endl;
+        cout << "addr(obj1.pszTestStr) is: " << &obj1.pszTestStr << endl;
+        cout << "addr(obj2.pszTestStr) is: " << &obj2.pszTestStr << endl;
+ 
+        return 0;
+    }
 
-
-
-
-
+上例对赋值操作符进行重载，防止在拷贝构造过程后，在对象析构过程中一块内存被释放两次，导致程序出错。
