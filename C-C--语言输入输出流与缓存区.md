@@ -10,21 +10,21 @@ hello world 是怎么显示出来的
 
 对的,就是这样的一个程序
 
-#include <stdio.h>
-int main(int argc,char **argv)
-{
-  //printf("Hello World!");
-  printf("I Love xxx!");
-}
+  #include <stdio.h>
+  int main(int argc,char **argv)
+  {
+    //printf("Hello World!");
+    printf("I Love xxx!");
+  }
 
 在我们日常生活中,总看到电子显示屏上面显示着"欢迎某位领导莅临我校观察","宾馆"之类的,那是不是"Hello World！"也是这样编译出来的呢?
 
 我们看到程序中的printf();由系统或者编译器提供商提供的一个应用接口,是格式化输出函数, 一般用于向标准输出设备按规定格式输出信息。一般其函数原型应该是这样的：
 
-int  printf(const char *,...)；
+  int  printf(const char *,...)；
 
-int _EXFUN(printf, (const char *__restrict, ...)
-    _ATTRIBUTE ((__format__ (__printf__, 1, 2))));
+  int _EXFUN(printf, (const char *__restrict, ...)
+      _ATTRIBUTE ((__format__ (__printf__, 1, 2))));
 
 经过预处理，编译，汇编，链接四个过程,借助了相应的缓冲区来进行输入与输出,就会显示出来Image输入输出流
 流是什么
@@ -60,31 +60,31 @@ printf()：将指定的文字/字符串输出到标准输出设备(屏幕)。注
 
 内存中有一段存储区域，比如有1024个字节大小，有一个程序会从这段存储区域中读取数据。现在系统把一个文件的内容放入这个存储区，只要1024个字节都放满了，那么程序会立即来读取这1024个字节的数据。只要1024个字节没有放满，哪怕只放了1023个字节，程序都不会来读取，这就是全缓冲的意思。
 
-#include <fstream> 
-using namespace std; 
+  #include <fstream> 
+  using namespace std; 
 
-int main() 
-{ 
-    //创建文件test.txt并打开 
-   ofstream outfile("test.txt"); 
+  int main() 
+  { 
+      //创建文件test.txt并打开 
+     ofstream outfile("test.txt"); 
 
-    //向test.txt文件中写入4096个字符’a’ 
-   for(int n=0; n < 4096; n++) 
-    { 
-        outfile << 'a'; 
-    }
+      //向test.txt文件中写入4096个字符’a’ 
+     for(int n=0; n < 4096; n++) 
+     { 
+         outfile << 'a'; 
+     }
 
-    //暂停，按任意键继续 
-   system("PAUSE"); 
+     //暂停，按任意键继续 
+     system("PAUSE"); 
 
-    //继续向test.txt文件中写入字符’b’，也就是说，第4097个字符是’b’ 
-   outfile << 'b'; 
+     //继续向test.txt文件中写入字符’b’，也就是说，第4097个字符是’b’ 
+     outfile << 'b'; 
 
-    //暂停，按任意键继续 
-   system("PAUSE"); 
+     //暂停，按任意键继续 
+     system("PAUSE"); 
 
-  return 0; 
-}
+    return 0; 
+  }
 
 编译并执行，运行结果如下：Image
 
@@ -104,25 +104,25 @@ int getchar(void) ;
 
 说明：当程序调用getchar()函数时，程序就等着用户按键，用户输入的字符被存放在键盘缓冲区中，直到用户按回车为止（回车字符也放在缓冲区中）。当用户键入回车之后，getchar()函数才开始从键盘缓冲区中每次读入一个字符。也就是说，后续的getchar()函数调用不会等待用户按键，而直接读取缓冲区中的字符，直到缓冲区中的字符读完后，才重新等待用户按键。
 
-#include<iostream> 
-using namespace std; 
+  #include<iostream> 
+  using namespace std; 
 
-int main() 
-{  
+  int main() 
+  {  
 
-    char c;  
-  //第一次调用getchar()函数,程序执行时，您可以输入一串字符并按下回车键，按下回车键后该函数返回。返回值是用户输入的第一个字符 (假设用户输入了 abcdef，函数返回a)
-   c = getchar(); 
-    //显示getchar()函数的返回值
-   cout<< c << endl; // 输出 a  
-  // 循环多次调用getchar()函数，将每次调用getchar()函数的返回值显示出来,直到遇到回车符才结束。 这时函数执行不会让用户输入而是顺序读取缓冲区字符内容。第一个字符用户输入结束后已经读取，所以会从第二个字符开始读
-   while((c = getchar())!='\n') 
-   { 
-       cout<< "," << c <<endl 
-   } 
+      char c;  
+      //第一次调用getchar()函数,程序执行时，您可以输入一串字符并按下回车键，按下回车键后该函数返回。返回值是用户输入的第一个字符 (假设用户输入了 abcdef，函数返回a)
+      c = getchar(); 
+      //显示getchar()函数的返回值
+      cout<< c << endl; // 输出 a  
+      // 循环多次调用getchar()函数，将每次调用getchar()函数的返回值显示出来,直到遇到回车符才结束。 这时函数执行不会让用户输入而是顺序读取缓冲区字符内容。第一个字符用户输入结束后已经读取，所以会从第二个字符开始读
+      while((c = getchar())!='\n') 
+      { 
+          cout<< "," << c <<endl 
+      } 
 
-   return 0;
-}
+      return 0;
+   }
 
 最后输出结果是
 
@@ -138,11 +138,11 @@ Image
 
 如错误输出时使用：
 
-cerr<<”错误，请检查输入的参数!” ;
+    cerr<<”错误，请检查输入的参数!” ;
 
 这条语句等效于：
 
-fprintf(stderr, ”错误，请检查输入的参数!”) ;
+    fprintf(stderr, ”错误，请检查输入的参数!”) ;
 
 缓冲区的大小
 
@@ -150,7 +150,7 @@ fprintf(stderr, ”错误，请检查输入的参数!”) ;
 
 缓冲区大小由 stdio.h 头文件中的宏 BUFSIZ 定义，如果希望查看它的大小，包含头文件，直接输出它的值即可：
 
-printf("%d", BUFSIZ);
+    printf("%d", BUFSIZ);
 
 缓冲区的大小是可以改变的，也可以将文件关联到自定义的缓冲区，详情可以查看 setvbuf()和 setbuf() 函数。
 缓冲区的刷新
@@ -164,29 +164,29 @@ printf("%d", BUFSIZ);
 
 可见，缓冲区满或关闭文件时都会刷新缓冲区，进行真正的I/O操作。另外，在C++中，我们可以使用flush函数来刷新缓冲区(执行I/O操作并清空缓冲区) 如：
 
-cout << flush; //将显存的内容立即输出到显示器上进行显示
+    cout << flush; //将显存的内容立即输出到显示器上进行显示
 
 endl控制符的作用是将光标移动到输出设备中下一行开头处，并且清空缓冲区。
 
-cout < < endl;
+    cout < < endl;
 
 相当于
 
-cout < < ”\n”< < flush;
+   cout < < ”\n”< < flush;
 
 强制缓冲区的数字打印
 
 /* 
 输出缓冲区演示 
 */ 
-#include <stdio.h>
-int main(){ 
-    printf("1\n"); 
-    fflush(stdout); //强制将输出缓冲区的内容显示在屏幕上 
-    while (1){
-    } 
-    return 0; 
-}
+    #include <stdio.h>
+    int main(){ 
+        printf("1\n"); 
+        fflush(stdout); //强制将输出缓冲区的内容显示在屏幕上 
+        while (1){
+        } 
+        return 0; 
+    }
 
 如何清空输入缓冲区的内容？
 
@@ -196,19 +196,19 @@ C标准规定 fflush()函数是用来刷新输出（stdout）缓存的。对于�
 
 对于没有定义 fflush( stdin )的编译器，可以使用 fgets()函数来代替它（比用 getchar()、scanf()等函数通用性好）。可以这样忽略输入流中留下的回车等其它输入，从而使下一次的输入总是保持一个“干净”的状态。（这个是任何平台下都可以的）
 
-char sbuf[1024];
-// ...
+    char sbuf[1024];
+    // ...
 
-fgets( sbuf, 1024, stdin );
-// ...
+    fgets( sbuf, 1024, stdin );
+    // ...
 
 在windows 的vc下面就可以这样了：
 
-for(int i=0;i<10;++i)
-{
-    char ch=getchar();
-    fflush(stdin); //每次都会有等待状态了
-}
+    for(int i=0;i<10;++i)
+    {
+        char ch=getchar();
+        fflush(stdin); //每次都会有等待状态了
+    }
 
 这里说到gcc编译器没有定义fflush的实现,我们一般用getchar();来清除缓冲区
 
