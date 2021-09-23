@@ -268,13 +268,13 @@ rbegin和rend用于从后向前的迭代访问，通过设置迭代器string::re
 
 标准C++库字符串类std::string的用法
 
-#include<string>
+  #include<string>
 
-std::string s1;
+  std::string s1;
 
-std::string s3(s2);
+  std::string s3(s2);
 
-std::string s2("this is a string");
+  std::string s2("this is a string");
 
 begin       得到指向字符串开头的Iterator
 
