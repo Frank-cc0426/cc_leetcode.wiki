@@ -18,12 +18,12 @@
 
 Linux 下的信号量函数都是在通用的信号量数组上进行操作，而不是在一个单一的二值信号量上进行操作。
 
-  #include <sys/sem.h>
-  // 创建或获取一个信号量组：若成功返回信号量集ID，失败返回-1
-  int semget(key_t key, int num_sems, int sem_flags);
-  // 对信号量组进行操作，改变信号量的值：成功返回0，失败返回-1
-  int semop(int semid, struct sembuf semoparray[], size_t numops);  
-  // 控制信号量的相关信息
-  int semctl(int semid, int sem_num, int cmd, ...);
+    #include <sys/sem.h>
+    // 创建或获取一个信号量组：若成功返回信号量集ID，失败返回-1
+    int semget(key_t key, int num_sems, int sem_flags);
+    // 对信号量组进行操作，改变信号量的值：成功返回0，失败返回-1
+    int semop(int semid, struct sembuf semoparray[], size_t numops);  
+    // 控制信号量的相关信息
+    int semctl(int semid, int sem_num, int cmd, ...);
 
 
