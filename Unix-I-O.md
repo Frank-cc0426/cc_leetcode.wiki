@@ -65,7 +65,7 @@
 
 由dup返回的新文件描述符一定是当前可用文件描述符中的最小数值。对于dup2，可以用fd2参数指定新描述符的值。这两个函数返回的新文件描述符与参数fd共享同一个文件表项。
 
-复制文件描述符的另一种方法：    fcntl(fd, F_DUPFD, 0)  （等效于dup(fd)）。
+复制文件描述符的另一种方法：    fcntl(fd, F_DUPFD, 0)  （等效于dup(fd)）。 close(fd2); fcntl(fd, F_DUPFD, fd2)  （等效于dup(fd, fd2)）。
 
 
 
