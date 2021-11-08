@@ -95,6 +95,20 @@ fdatasync函数类似于fsync，但它只影响文件的数据部分。
     4. 获取/设置异步I/O所有权（cmd = F_GETOWN或F_SETOWN）；
     5. 获取/设置记录锁（cmd = F_GETLK、F_SETLK或F_SETLKW）。
 
+#### 函数ioctl
+
+    #include <unistd.h>
+    #include <sys/ioctl.h>
+    int ioctl(int fd, int request, ...);
+
+ioctl函数一直是I/O操作的杂物箱，可以实现其他函数不能实现的功能。终端I/O使用ioctl函数比较多。
+
+#### /dev/fd
+
+打开文件/dev/fd/n等效于复制描述符n。
+
+
+
 
 
 
