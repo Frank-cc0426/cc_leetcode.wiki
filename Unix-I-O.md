@@ -67,6 +67,20 @@
 
 复制文件描述符的另一种方法：    fcntl(fd, F_DUPFD, 0)  （等效于dup(fd)）。 close(fd2); fcntl(fd, F_DUPFD, fd2)  （等效于dup(fd, fd2)）。
 
+#### 函数sync、fsync和fdatasync
+
+    #include <unistd.h>
+    int fsync(int fd);
+    int fdatasync(int fd);
+    void sync(void);
+
+
+
+
+
+
+
+
 
 
 
