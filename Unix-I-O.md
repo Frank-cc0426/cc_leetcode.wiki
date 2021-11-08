@@ -33,6 +33,31 @@
 
 显式地为一个打开的文件设置偏移量。若whence：SEEK_SET，将文件偏移量设置为距离文件开始处offset个字节；SEEK_CUR，将文件偏移量设置为当前值加offset个字节；SEEK_END，将文件偏移量设置为文件长度加上offset个字节。
 
+#### 函数read
+
+    #include <unistd.h>
+    ssize_t read(int fd, void* buf, size_t nbytes);
+
+#### 函数write
+
+    #include <unistd.h>
+    ssize_t write(int fd, const void* buf, size_t nbytes);
+
+返回值通常与参数nbytes的值相同，否则表示出错。write出错的一个常见原因是磁盘已写满，或者超出一个给定进程的文件长度限制。
+
+对于普通文件，写操作从文件的当前偏移量处开始。如果打开该文件时，指定了O_APPEND选项，则在每次写操作之前，将文件偏移量设置在文件的当前结尾处。在一次成功写之后，该文件偏移量增加实际写的字节数。
+
+#### 原子操作
+
+    #include <unistd.h>
+    ssize_t pread(int fd, void* buf, size_t nbytes, off_t offset);
+    ssize_t pwrite(int fd, void* buf, size_t nbytes, off_t offset);
+    
+调用pread相当于调用lseek后调用read；调用pwrite相当于调用lseek后调用write。
+
+
+
+
 
 
 
