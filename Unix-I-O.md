@@ -87,7 +87,13 @@ fdatasync函数类似于fsync，但它只影响文件的数据部分。
     #include <fcntl.h>
     int fcntl(int fd, int cmd, ... /* int arg */);
 
+根据cmd值的不同，fcntl可以有以下5种功能：
 
+    1. 复制一个已有的描述符（cmd = F_DUPFD或F_DUPFD_CLOEXEC）；
+    2. 获取/设置文件描述符标志（cmd = F_GETFD或F_SETFD）；
+    3. 获取/设置文件状态标志（cmd = F_GETFL或F_SETFL）；
+    4. 获取/设置异步I/O所有权（cmd = F_GETOWN或F_SETOWN）；
+    5. 获取/设置记录锁（cmd = F_GETLK、F_SETLK或F_SETLKW）。
 
 
 
