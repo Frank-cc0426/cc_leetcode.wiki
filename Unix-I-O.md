@@ -55,10 +55,17 @@
     
 调用pread相当于调用lseek后调用read；调用pwrite相当于调用lseek后调用write。
 
+原子操作（atomic operation）指是由多步组成的一个操作。如果该操作原子地执行，则要么执行完所有步骤，要么一步也不执行，不可能只执行所有步骤中的一个子集。
 
+#### 函数dup和dup2
 
+    #include <unistd.h>
+    int dup(int fd);
+    int dup2(int fd, int fd2);
 
+由dup返回的新文件描述符一定是当前可用文件描述符中的最小数值。对于dup2，可以用fd2参数指定新描述符的值。这两个函数返回的新文件描述符与参数fd共享同一个文件表项。
 
+复制文件描述符的另一种方法：    fcntl(fd, F_DUPFD, 0)  （等效于dup(fd)）。
 
 
 
