@@ -74,7 +74,18 @@
     int fdatasync(int fd);
     void sync(void);
 
+传统的UNIX系统实现在内核中没有缓冲区高速缓存或页高速缓存，大多数磁盘I/O都通过缓冲区进行。当我们向文件写入数据时，内核通常将数据复制到缓冲区中，然后排入队列，晚些时候再写入磁盘。
 
+sync只是将所有修改过的块缓冲区写入队列，然后返回，它并不等待实际写磁盘操作结束。通常称为update的系统守护进程周期性地调用（一般间隔30秒）sync函数。这就保证了定期冲洗（flush）内核的块缓冲区。sync(1)也调用sync函数。
+
+fsync函数只对由文件描述符fd指定的一个文件起作用，并且等待写磁盘操作结束才返回。
+
+fdatasync函数类似于fsync，但它只影响文件的数据部分。
+
+#### 函数fcntl
+
+    #include <fcntl.h>
+    int fcntl(int fd, int cmd, ... /* int arg */);
 
 
 
