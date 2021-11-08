@@ -21,7 +21,17 @@
 
 等效于  open(path, O_WRONLY | O_CREAT | O_TRUNC, mode)。
 
+#### 函数close
 
+    #include <unistd.h>
+    int close(int fd);
+
+#### 函数lseek
+
+    #include <unistd.h>
+    off_t lseek(int fd, off_t offset, int whence);
+
+显式地为一个打开的文件设置偏移量。若whence：SEEK_SET，将文件偏移量设置为距离文件开始处offset个字节；SEEK_CUR，将文件偏移量设置为当前值加offset个字节；SEEK_END，将文件偏移量设置为文件长度加上offset个字节。
 
 
 
