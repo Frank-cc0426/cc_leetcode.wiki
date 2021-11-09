@@ -187,6 +187,61 @@ ioctl函数一直是I/O操作的杂物箱，可以实现其他函数不能实现
     char* fgets(char* buf, int n, FILE* fp);
     char* gets(char* buf);
 
+若成功，返回buf；若失败，返回NULL。这两个函数指定缓冲区的地址，并将读入的行写入其中。
+
+
+fputs和puts提供每次输出一行的功能。
+
+    #include <stdio.h>
+    int fputs(const char* str, FILE* fp);
+    int puts(const char* str);
+
+若成功，返回非负值；若失败，返回EOF。
+
+#### 二进制I/O
+
+    #include <stdio.h>
+    size_t fread(void* ptr, size_t size, size_t nobj, FILE* fp);
+    size_t fwrite(const void* ptr, size_t size, size_t nobj, FILE* fp);
+
+#### 定位流
+
+    #include <stdio.h>
+    long ftell(FILE* fp);
+    int fseek(FILE* fp, long offset, int whence);
+    void rewind(FILE* fp);
+
+
+#### 格式化I/O
+
+格式化输出
+
+    #include <stdio.h>
+    int printf(const char* format, ...);
+    int fprintf(FILE* fp, const char* format, ...);
+    int dprintf(int fd, const char* format, ...);
+    int sprintf(char* buf, const char* format, ...);
+    int snprintf(char* buf, size_t n, const char* format, ...);
+
+#### 临时文件
+
+    #include <stdio.h>
+    char* tmpnam(char* ptr);
+    FILE* tmpfile(void);
+
+#### 内存流
+
+    #include <stdio.h>
+    FILE* fmemopen(void* buf, size_t size, const char* type);
+
+若成功，返回流指针；若错误，返回NULL。
+
+
+
+
+
+
+
 
 
 
