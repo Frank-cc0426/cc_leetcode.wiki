@@ -38,6 +38,12 @@
     #include <unistd.h>
     ssize_t read(int fd, void* buf, size_t nbytes);
 
+注：read函数只是一个通用的读文件设备的接口。是否阻塞需要由设备的属性和设定所决定。
+
+1).一般来说，读字符终端、网络的socket描述字，管道文件等，这些文件的缺省read都是阻塞的方式。
+
+2).如果是读磁盘上的文件，一般不会是阻塞方式的。但使用锁和fcntl设置取消文件O_NOBLOCK状态，也会产生阻塞的read效果。
+
 #### 函数write
 
     #include <unistd.h>
@@ -121,7 +127,9 @@ ioctl函数一直是I/O操作的杂物箱，可以实现其他函数不能实现
 
 标准输入、标准输出、标准错误这三个标准I/O流通过预定义文件指针stdin、stdout和stderr加以引用，这三个流所引用的文件与文件描述符STDIN_FILENO、STDOUT_FILENO和STDERR_FILENO所阴影的相同。
 
+#### 缓冲
 
+标准I/O库提供缓冲的目的是尽可能减少使用read和write调用的次数。
 
 
 
