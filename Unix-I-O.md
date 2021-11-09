@@ -159,6 +159,34 @@ ioctl函数一直是I/O操作的杂物箱，可以实现其他函数不能实现
 
 在关闭之前，冲洗缓冲中的输出数据。
 
+#### 读和写流
+
+一旦打开了流，则可在3种不同类型的非格式化I/O中进行选择。
+    
+    1) 每次一个字符的I/O；
+    2) 每次一行的I/O；
+    3) 直接I/O。
+
+输入函数：以下3个函数可以一次读一个字符。
+
+    #include <stdio.h>
+    int getc(FILE* fp);
+    int fgetc(FILE* fp);
+    int getchar(void);
+
+输出函数：对应于每个输入函数都有一个输出函数。
+
+    #include <stdio.h>
+    int putc(FILE* fp);
+    int fputc(FILE* fp);
+    int putchar(void);
+
+#### 每次一行I/O
+
+    #include <stdio.h>
+    char* fgets(char* buf, int n, FILE* fp);
+    char* gets(char* buf);
+
 
 
 
