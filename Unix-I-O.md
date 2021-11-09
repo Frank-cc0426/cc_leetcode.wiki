@@ -131,9 +131,33 @@ ioctl函数一直是I/O操作的杂物箱，可以实现其他函数不能实现
 
 标准I/O库提供缓冲的目的是尽可能减少使用read和write调用的次数。
 
+3种类型的缓冲：
+    
+    1）全缓冲；
+    2）行缓冲；
+    3）不带缓冲。
 
+    #include <stdio.h>
+    void setbuf(FILE* fp, char* buf);
+    void setvbuf(FILE* fp, char* buf, int mode, size_t size);
 
+使用setbuf函数打开或者关闭缓冲机制；使用setvbuf可以精确的说明缓冲类型。
 
+#### 打开流
+
+下列3个函数打开一个标准的I/O流：
+
+    #include <stdio.h>
+    FILE* fopen(const char* pathname, const char* type);
+    FILE* freopen(const char* pathname, const char* type, FILE* fp);
+    FILE* fdopen(int fd, const char* type);
+
+调用fclose关闭一个打开的流：
+ 
+    #include <stdio.h>
+    int fclose(FILE* fp);
+
+在关闭之前，冲洗缓冲中的输出数据。
 
 
 
