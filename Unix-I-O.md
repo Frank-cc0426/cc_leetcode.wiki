@@ -236,13 +236,27 @@ fputs和puts提供每次输出一行的功能。
 
 若成功，返回流指针；若错误，返回NULL。
 
+## 高级I/O
 
+#### 非阻塞I/O
 
+非阻塞I/O使我们可以发出open、read和write这样的I/O操作，并使这些操作不会永远阻塞。
 
+对于一个给定的描述符，有两种为其指定非阻塞I/O的方法：
 
+    1) 如果调用open获得描述符，则可指定O_NONBLOCK标志；
+    2) 对于已经打开的一个描述符，则可调用fcntl，由该函数打开O_NONBLOCK文件状态标志。
 
+#### 记录锁
 
+记录锁的功能：当一个进程正在读或者修改文件的某个部分时，使用记录锁可以阻止其他进程修改同一个文件区。
 
+fcntl记录锁：
+
+    #include <fcntl.h>
+    int fcntl(int fd, int cmd, ... /* struct flock* flockotr */);
+
+对于记录锁，cmd是F_GETLK、F_SETLK或F_SETLKW。
 
 
 
