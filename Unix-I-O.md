@@ -258,6 +258,9 @@ fcntl记录锁：
 
 对于记录锁，cmd是F_GETLK、F_SETLK或F_SETLKW。
 
+#### I/O多路转接
+
+深入理解select、poll和epoll及区别： https://blog.csdn.net/wteruiycbqqvwt/article/details/90299610
 
 
 
