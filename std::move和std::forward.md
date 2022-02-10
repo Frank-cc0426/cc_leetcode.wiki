@@ -1,3 +1,7 @@
+移动语义：
+
+https://www.cnblogs.com/sunchaothu/p/11392116.html
+
 #### std::move
 
 c++11中提供了std::move()来将左值转换为右值引用，从而方便的使用移动语义。move是将对象的状态或者所有权从一个对象转移到另一个对象，只是转移，没有内存拷贝。 
