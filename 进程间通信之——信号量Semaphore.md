@@ -2,6 +2,12 @@
 
 信号量（semaphore）与已经介绍过的 IPC 结构不同，它是一个计数器。信号量用于实现进程间的互斥与同步，而不是用于存储进程间通信数据。
 
+sem_init,sem_wait,sem_postsem_init,sem_wait,sem_post,
+
+https://blog.csdn.net/megayangyang/article/details/55662170?spm=1001.2101.3001.6650.8&utm_medium=distribute.pc_relevant.none-task-blog-2%7Edefault%7EBlogCommendFromBaidu%7ERate-8-55662170-blog-117121646.pc_relevant_multi_platform_whitelistv6&depth_1-utm_source=distribute.pc_relevant.none-task-blog-2%7Edefault%7EBlogCommendFromBaidu%7ERate-8-55662170-blog-117121646.pc_relevant_multi_platform_whitelistv6&utm_relevant_index=17
+
+https://blog.csdn.net/qyz_og/article/details/47189219
+
 1. 特点
 
 信号量用于进程间同步，若要在进程间传递数据需要结合共享内存。
