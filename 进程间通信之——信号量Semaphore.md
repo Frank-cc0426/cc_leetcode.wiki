@@ -32,5 +32,7 @@ Linux 下的信号量函数都是在通用的信号量数组上进行操作，�
     // 控制信号量的相关信息
     int semctl(int semid, int sem_num, int cmd, ...);
 
+https://blog.csdn.net/qq_41962968/article/details/119850763
+
 https://blog.csdn.net/mybelief321/article/details/9086151?spm=1001.2101.3001.6650.4&utm_medium=distribute.pc_relevant.none-task-blog-2%7Edefault%7ECTRLIST%7Edefault-4.pc_relevant_default&depth_1-utm_source=distribute.pc_relevant.none-task-blog-2%7Edefault%7ECTRLIST%7Edefault-4.pc_relevant_default&utm_relevant_index=6
 
