@@ -1,6 +1,6 @@
 #socketpair
 
-socketpair()函数用于创建一对无名的、相互连接的套接子。 
+socketpair()函数用于创建一对无名的、相互连接的套接字。 
 
 https://blog.csdn.net/weixin_40039738/article/details/81095013?spm=1001.2101.3001.6650.3&utm_medium=distribute.pc_relevant.none-task-blog-2%7Edefault%7ECTRLIST%7ERate-3-81095013-blog-18850115.pc_relevant_default&depth_1-utm_source=distribute.pc_relevant.none-task-blog-2%7Edefault%7ECTRLIST%7ERate-3-81095013-blog-18850115.pc_relevant_default&utm_relevant_index=4
 
